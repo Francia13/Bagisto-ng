@@ -1,0 +1,10 @@
+<div *ngIf="validationErrors.length">
+    <h3>Erreurs d’import</h3>
+    <ul>
+        <li *ngFor="let err of validationErrors">
+            <strong>{{ err.type }}</strong>
+            <span *ngIf="err.row !== undefined">(ligne {{ err.row }})</span>
+            <span *ngIf="err.column">— {{ err.column }}</span> : {{ err.message }}
+        </li>
+    </ul>
+</div>

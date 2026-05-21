@@ -1,0 +1,52 @@
+<h1>Détaille d'un produit</h1>
+<div *ngIf="product" class="container">
+  <img *ngIf="product.base_image"
+       [src]="product.base_image.large_image_url"
+       width="300" 
+       [alt]="product.name || 'Image produit'" />
+
+  <p class="product-meta">{{ product.type }} · SKU: {{ product.sku }}</p>
+  
+  <h1>{{ product.name || 'Nom non disponible' }}</h1>
+
+  <div [innerHTML]="product.description"></div>
+
+  <div class="price-block" *ngIf="product.special_price; else normalPrice">
+    <span class="price-promo">{{ product.special_price | currency:'EUR':'symbol':'1.2-2' }}</span>
+    <span class="price-original">{{ product.price | currency:'EUR':'symbol':'1.2-2' }}</span>
+    <span class="badge-promo" *ngIf="product.price > 0">
+      − {{ getDiscount(product.price, product.special_price) }}%
+    </span>
+  </div>
+
+  <ng-template #normalPrice>
+    <div class="price-block">
+      <span class="price-normal">{{ (product.price || 0) | currency:'EUR':'symbol':'1.2-2' }}</span>
+    </div>
+  </ng-template>
+
+  <div class="stock-info" [ngClass]="product.in_stock ? 'in-stock' : 'out-stock'">
+    <span *ngIf="product.in_stock">En stock</span>
+    <span *ngIf="!product.in_stock">Rupture de stock</span>
+  </div>
+
+  <div class="qty-box" *ngIf="product.in_stock">
+    <button (click)="moinsQty()">−</button>
+    <input type="number" [(ngModel)]="qty" min="1">
+    <button (click)="plusQty()">+</button>
+  </div>
+
+  <div class="actions">
+    <button class="btn-add" 
+            (click)="ajouterPanier(product)"
+            [disabled]="!product.in_stock">
+      Ajouter au panier
+    </button>
+    <button class="btn-wish" (click)="addToWishlist(product)">
+      Wishlist
+    </button>
+  </div>
+
+  <hr>
+  <a routerLink="/panier" class="link-cart">Voir mon panier</a>
+</div>

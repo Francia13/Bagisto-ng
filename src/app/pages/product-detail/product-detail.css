@@ -1,0 +1,59 @@
+.container {
+  padding: 20px;
+}
+
+.qty-box {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+input {
+  width: 60px;
+  text-align: center;
+}
+
+.btn {
+  background: black;
+  color: white;
+  padding: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.price-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+.price-promo {
+  font-size: 26px;
+  font-weight: 500;
+  color: #e24b4a;
+}
+
+.price-original {
+  font-size: 15px;
+  color: #888;
+  text-decoration: line-through;
+}
+
+.badge-promo {
+  font-size: 12px;
+  background: #fcebeb;
+  color: #a32d2d;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.price-normal {
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.in-stock { color: green; font-size: 13px; }
+.out-stock { color: red; font-size: 13px; }

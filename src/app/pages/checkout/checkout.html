@@ -1,0 +1,44 @@
+<h1>Checkout</h1>
+<p *ngIf="message" style="color: red; font-weight: bold;">
+  {{ message }}
+</p>
+
+<input type="text" [(ngModel)]="form.billing.first_name" name="first_name" placeholder="Prénom">
+
+<br><br>
+
+<input type="text" [(ngModel)]="form.billing.last_name" name="last_name" placeholder="Nom">
+
+<br><br>
+
+<input type="email" [(ngModel)]="form.billing.email" name="email" placeholder="Email">
+
+<br><br>
+
+<div>
+  <strong>Mode de paiement :</strong> Paiement à la livraison
+</div>
+
+<div>
+  <strong>Frais de livraison :</strong> 0 €
+</div>
+
+<br>
+
+<!-- <button type="button" (click)="validerCommande()">
+
+  Valider commande
+
+</button> -->
+
+<button (click)="validerCommande()" [disabled]="isProcessing">
+  {{ isProcessing ? 'Traitement en cours...' : 'Confirmer la commande' }}
+</button>
+
+<div *ngIf="message" class="error-box">
+  {{ message }}
+</div>
+
+<br><br>
+
+<a routerLink="/my-orders">Voir mes commandes</a>

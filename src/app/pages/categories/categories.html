@@ -1,0 +1,42 @@
+<h1>Liste catégories
+</h1>
+<div class="grid">
+
+  <div class="card"
+       *ngFor="let cat of categories"
+       [routerLink]="['/category', cat.id, 'products']">
+
+    <h3>{{ cat.name }}</h3>
+
+  </div>
+
+</div>
+
+<!-- <hr> -->
+
+
+<!-- <h1>🛍️ Produits</h1>
+
+<div class="grid">
+
+  <div class="card" *ngFor="let product of products">
+
+    <h3>{{ product.name }}</h3>
+
+    <p>Prix : {{ product.price }}</p>
+
+    <small>{{ product.url_key }}</small>
+
+  </div>
+
+</div> -->
+
+
+<!-- <hr>
+<h1>Produits</h1>
+<div class="products">
+    <div class="card" *ngFor="let product of products">
+        <h2>{{ product.name }}</h2>
+        <p>Prix : {{ product.price }}</p>
+        <small>{{ product.url_kry }}</small>
+    </div> -->

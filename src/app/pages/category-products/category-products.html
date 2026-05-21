@@ -1,0 +1,51 @@
+<!-- <h1> Liste Produits par Catégorie</h1>
+
+<div class="grid">
+
+  <div class="card" *ngFor="let product of products">
+
+    <h3>{{ product.name }}</h3>
+
+
+  </div>
+
+</div> -->
+<!-- <h1>TEST PAGE</h1> -->
+
+<!-- <p>{{ products | json }}</p> -->
+
+<!-- <div *ngFor="let p of products">
+  <h3>{{ p.name }}</h3> -->
+
+<!-- <p>{{ p.price }}</p> -->
+<!-- </div> -->
+
+<h1>Produits par catégories</h1>
+
+<div class="grid">
+  <div class="card" *ngFor="let product of products">
+    <img *ngIf="product.path" [src]="product.path" alt="Image de {{ product.name }}"/>
+    <h3>{{ product.name }}</h3>
+    <p class="price">Prix : {{ product.price ?? 'N/A' }}</p>
+    <p class="stock">Stock disponible : {{ product.stock }}</p>
+    <div class="qty-box">
+      <button (click)="reduireQty(product)">-</button>
+      <input type="number" [(ngModel)]="product.quantity" min="1" [max]="product.stock">
+      <button (click)="ajouterQty(product)">+</button>
+    </div>
+
+    <div class="card-actions">
+      <span class="wishlist-icon" [class.active]="product.isInWishlist" (click)="wishlist(product)" role="button"
+        tabindex="0" aria-label="Ajouter à la wishlist">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 19.54L12 21.35Z"
+            fill="currentColor" />
+        </svg>
+      </span>
+      <button class="btn" (click)="ajouterPanier(product)" [disabled]="product.qty <= 0">Ajouter au panier</button>
+      <a [routerLink]="['/product', product.id]">Voir détail</a>
+      <a class="wishlist-link" routerLink="/wishlist">Voir ma wishlist</a>
+    </div>
+  </div>
+</div>

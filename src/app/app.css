@@ -1,0 +1,28 @@
+.admin-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 18px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 0.95rem;
+}
+
+.admin-links span {
+    font-weight: 700;
+}
+
+.admin-links a {
+    color: #2563eb;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.08);
+    transition: background 0.2s ease;
+}
+
+.admin-links a:hover {
+    background: rgba(37, 99, 235, 0.14);
+}

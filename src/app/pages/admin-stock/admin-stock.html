@@ -1,0 +1,54 @@
+<h1>Ajouter Stock Produit</h1>
+
+<p>{{ message }}</p>
+
+<div *ngIf="loadError" class="error-state">
+    {{ loadError }}
+</div>
+
+<div *ngIf="loadError">
+    <button (click)="loadProducts()">Réessayer</button>
+</div>
+
+<hr>
+
+<label>Produit</label>
+
+<br>
+
+<select [(ngModel)]="product_id" *ngIf="products.length; else emptyProducts">
+    <option [ngValue]="0" disabled>Choisir un produit</option>
+    <option *ngFor="let product of products" [ngValue]="product.id">
+        {{ product.name }} ({{ product.sku || 'sans SKU' }})
+    </option>
+</select>
+
+<ng-template #emptyProducts>
+    <div class="empty-state">Aucun produit trouvé. Vérifiez que les produits existent dans Bagisto et que l’API est
+        accessible.</div>
+</ng-template>
+
+<div *ngIf="rawResponse" class="debug-response">
+    <h3>Réponse brute (debug)</h3>
+    <pre>{{ rawResponse | json }}</pre>
+</div>
+
+<div *ngIf="products.length" class="debug-products">
+    <h4>Produits chargés (debug)</h4>
+    <p>Nombre: {{ products.length }}</p>
+    <ul>
+        <li *ngFor="let p of products">{{ p.id }} — {{ p.name }}</li>
+    </ul>
+</div>
+
+<br><br>
+
+<label>Quantité à ajouter</label>
+
+<br>
+
+<input type="number" [(ngModel)]="qty" min="1">
+
+<br><br>
+
+<button (click)="ajouterStock()" [disabled]="!product_id || qty < 1">Ajouter Stock</button>

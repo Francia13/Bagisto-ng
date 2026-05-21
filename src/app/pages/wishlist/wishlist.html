@@ -1,0 +1,27 @@
+<h1>Wishlist ❤️</h1>
+
+<div *ngIf="message && !produits.length" class="wishlist-message">
+  <p>{{ message }}</p>
+</div>
+
+<div *ngIf="!produits.length && !message">
+  <p>Votre wishlist est vide.</p>
+</div>
+
+<div *ngFor="let product of produits">
+  <div class="wishlist-card">
+    <div class="wishlist-card-header">
+      <h3>{{ product.name }}</h3>
+      <span class="wishlist-icon">❤️</span>
+    </div>
+
+    <img
+      [src]="product.base_image?.small_image_url || product.base_image?.medium_image_url || product.base_image?.large_image_url"
+      width="150" alt="{{ product.name }}">
+
+    <p>Prix : {{ product.price || product.formatted_price || 'N/A' }}</p>
+
+    <button class="btn" (click)="moveToCart(product)">Ajouter au panier</button>
+    <hr>
+  </div>
+</div>

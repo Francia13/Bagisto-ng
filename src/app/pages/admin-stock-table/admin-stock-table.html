@@ -1,0 +1,129 @@
+<h1>
+
+  Tableau Stock Final
+
+</h1>
+
+<hr>
+
+<table border="1" cellpadding="10">
+
+  <thead>
+
+    <tr>
+
+      <th>
+
+        Image
+
+      </th>
+
+      <th>
+
+        SKU
+
+      </th>
+
+      <th>
+
+        Produit
+
+      </th>
+
+      <th>
+
+        Prix
+
+      </th>
+
+      <th>
+
+        Stock
+
+      </th>
+
+      <th>
+
+        Action
+
+      </th>
+
+    </tr>
+
+  </thead>
+
+  <tbody>
+
+    <tr
+
+      *ngFor="let p of products"
+
+    >
+
+      <td>
+
+        <img
+
+          *ngIf="p.path"
+
+          [src]="
+
+            imageURL + p.path
+
+          "
+
+          width="80"
+
+        >
+
+      </td>
+
+      <td>
+
+        {{ p.sku }}
+
+      </td>
+
+      <td>
+
+        {{ p.name }}
+
+      </td>
+
+      <td>
+
+        {{ p.price }}
+
+      </td>
+
+      <td>
+
+        <input
+
+          type="number"
+
+          [(ngModel)]="p.qty"
+
+        >
+
+      </td>
+
+      <td>
+
+        <button
+
+          (click)="update(p)"
+
+        >
+
+          Modifier
+
+        </button>
+
+      </td>
+
+    </tr>
+
+  </tbody>
+
+</table>

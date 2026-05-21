@@ -1,0 +1,17 @@
+<h1>Import Images</h1>
+
+<p>{{ message }}</p>
+
+<input
+  type="file"
+  accept=".zip"
+  (change)="onFile($event)"
+>
+
+<br><br>
+
+<button (click)="importer()">
+
+  Import ZIP Images
+
+</button>

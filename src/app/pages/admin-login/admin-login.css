@@ -1,0 +1,72 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    padding: 32px 16px;
+    background: var(--bg);
+}
+
+form {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 32px;
+    border-radius: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow);
+}
+
+h1 {
+    font-size: clamp(2rem, 2.6vw, 2.4rem);
+    margin-bottom: 0.35rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--heading);
+}
+
+button,
+.btn {
+    width: 100%;
+    min-height: 50px;
+    padding: 0.95rem 1.2rem;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: var(--accent);
+    color: #fff;
+}
+
+button:hover,
+.btn:hover {
+    background: var(--accent-strong);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface-light);
+    color: var(--text);
+    margin: 0 0 1.25rem;
+    min-height: 48px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+@media (max-width: 520px) {
+    form {
+        padding: 24px;
+    }
+}

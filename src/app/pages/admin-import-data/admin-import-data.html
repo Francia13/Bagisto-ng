@@ -1,0 +1,34 @@
+<h1>Import Data DSP4</h1>
+
+<p>{{ message }}</p>
+
+<ng-container *ngIf="validationErrors.length">
+  <p style="color:#c00; font-weight:600;">
+    {{ validationErrors.length }} erreur(s) détectée(s)
+  </p>
+  <app-admin-import-errors-view />
+</ng-container>
+
+<hr>
+
+<h3>Fichier 1 — Produits</h3>
+
+<input type="file" accept=".xlsx,.xls,.csv" (change)="onFileChange($event, 1)">
+
+<br><br>
+
+<h3>Fichier 2 — Clients</h3>
+
+<input type="file" accept=".xlsx,.xls,.csv" (change)="onFileChange($event, 2)">
+
+<br><br>
+
+<h3>Fichier 3 — Commandes</h3>
+
+<input type="file" accept=".xlsx,.xls,.csv" (change)="onFileChange($event, 3)">
+
+<br><br>
+
+<button (click)="importer()">
+  Importer données
+</button>

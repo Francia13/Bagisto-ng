@@ -1,0 +1,94 @@
+<!-- <h1>Admin Orders</h1>
+
+<p>{{ message }}</p>
+
+<table border="1" width="100%">
+
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Customer</th>
+      <th>Total</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    <tr *ngFor="let order of orders">
+
+      <td>{{ order.id }}</td>
+
+      <td>
+        {{ order.customer_email || order.customer_id || order.customer?.email || order.customer?.id }}
+      </td>
+
+      <td>
+        {{ order.base_grand_total || order.grand_total || order.total }}
+      </td>
+
+      <td>
+        {{ order.status || order.state || order.order_status || 'N/A' }}
+      </td>
+
+      <td>
+
+        <button (click)="ship(order.id)">
+          Ship
+        </button>
+
+        <button (click)="invoice(order.id)">
+          Invoice
+        </button>
+
+      </td>
+
+    </tr>
+
+  </tbody>
+
+</table> -->
+
+<h1>Gestion des Commandes</h1>
+
+<p *ngIf="message" [ngClass]="{'success': !message.includes('Erreur'), 'error': message.includes('Erreur')}">
+  {{ message }}
+</p>
+
+<table border="1" width="100%">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Client</th>
+      <th>Total</th>
+      <th>Statut</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let order of orders">
+      <td>#{{ order.id }}</td>
+      <td>{{ order.customer_email || order.customer?.email }}</td>
+      <td>{{ (order.base_grand_total || 0) | currency:'EUR' }}</td>
+      <td>
+        <span [class]="'badge-' + order.status">{{ order.status }}</span>
+      </td>
+      <td>
+        <button 
+          (click)="ship(order.id)" 
+          [disabled]="order.status === 'processing' || order.status === 'completed'"
+          [style.opacity]="order.status !== 'pending' ? 0.5 : 1">
+          Ship
+        </button>
+
+        <button 
+          (click)="invoice(order.id)" 
+          [disabled]="order.status === 'completed'"
+          [style.opacity]="order.status === 'completed' ? 0.5 : 1">
+          Invoice
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>

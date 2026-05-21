@@ -1,0 +1,31 @@
+<h1>Mes commandes</h1>
+
+<div *ngIf="commandes.length === 0">
+  <p>Vous n'avez pas encore passé de commande.</p>
+</div>
+
+<div *ngFor="let order of commandes">
+
+  <h3>
+
+    Commande #{{ order.id }}
+
+  </h3>
+
+  <p>
+
+    Total :
+    {{ order.grand_total }}
+
+  </p>
+
+  <p>
+
+    Statut :
+    {{ order.status }}
+
+  </p>
+
+  <hr>
+
+</div>

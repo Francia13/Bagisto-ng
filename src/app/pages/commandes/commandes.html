@@ -1,0 +1,41 @@
+<h1>Mes Commandes</h1>
+
+<div *ngFor="let commande of commandes"
+     class="card">
+
+  <h3>
+    Commande #{{ commande.id }}
+  </h3>
+
+  <p>
+    Status :
+    {{ commande.status }}
+  </p>
+
+  <p>
+    Paiement :
+    {{ commande.paiement }}
+  </p>
+
+  <p>
+    Livraison :
+    {{ commande.livraison }} €
+  </p>
+
+  <p>
+    Total :
+    {{ commande.total }}
+  </p>
+
+  <hr>
+
+  <div *ngFor="let item of commande.produits">
+
+    <p>
+      {{ item.name }}
+      x {{ item.qty }}
+    </p>
+
+  </div>
+
+</div>
